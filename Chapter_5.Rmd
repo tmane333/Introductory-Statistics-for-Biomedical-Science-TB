@@ -1,0 +1,274 @@
+# Distribution Shapes
+
+## Distribution of a dataset
+### Detailed Explanation
+The **distribution** of a dataset describes the values and how often they occur. It can be shown as:
+- Frequency or relative frequency tables
+- Histograms for continuous data
+- Density curves or probability distribution functions
+- Cumulative distribution functions (CDF)
+Understanding the distribution helps us see the center (mean/median), spread (variance/IQR), and shape (modality, symmetry, skewness, tails).
+
+### Example
+**Task:** A class of 12 students scored:
+`58, 60, 61, 65, 66, 68, 70, 72, 75, 78, 80, 85`. Create a frequency table and histogram, and mark the mean and median.
+
+**Solution:**
+```{r}
+scores <- c(58,60,61,65,66,68,70,72,75,78,80,85)
+tab <- table(cut(scores, breaks = seq(55, 90, by=5), right = FALSE))
+tab
+mean(scores); median(scores)
+hist(scores, breaks = seq(55, 90, by=5), prob = TRUE, main = "Scores Histogram",
+     xlab = "Score")
+lines(density(scores), lwd=2)
+abline(v = mean(scores), lwd=2, lty=2)
+abline(v = median(scores), lwd=2, lty=3)
+legend("topright", legend=c("Mean","Median"), lty=c(2,3), bty="n")
+```
+The mean and median are close, showing a relatively symmetric distribution.
+
+
+
+The distribution of a data set is a table, graph, or formula that provides the values of the observations and how often they occur.
+
+```{r}
+height = rnorm(1000, mean=64, sd=3)
+hist(height, prob = TRUE, col="purple", breaks = 20)
+lines(density(height), col = 4, lwd = 2)
+```
+
+## Modality
+### Detailed Explanation
+**Modality** refers to the number of peaks in a distribution:
+- **Unimodal**: One peak (e.g., normal distribution)
+- **Bimodal**: Two peaks, often from two subgroups
+- **Multimodal**: More than two peaks, may indicate subpopulations or process changes.
+Identifying modality helps detect heterogeneity and possible group structures.
+
+### Example
+**Task:** Generate a bimodal dataset and plot its histogram with a density curve.
+
+**Solution:**
+```{r}
+set.seed(1)
+x <- c(rnorm(400, mean=60, sd=5), rnorm(400, mean=75, sd=5))
+hist(x, breaks=25, prob=TRUE, main="Bimodal Example", xlab="x")
+lines(density(x), lwd=2)
+```
+The density curve shows two distinct peaks.
+
+
+
+Examples of (a) unimodal, (b) bimodal, and (c) multimodal distributions, defined based on the number of peaks.
+
+```{r}
+#Unimodal
+draw.multi.modes(peaks.loc = c(5),  width=c(3), 
+                 xlim=c(-5, 15), ylim=c(0, 0.42), 
+                 main="Peak: 5, width: 3")
+
+draw.multi.modes(peaks.loc = c(5),  width=c(2), 
+                 xlim=c(-5, 15), ylim=c(0, 0.42), 
+                 main="Peak: 5, width: 2")
+
+draw.multi.modes(peaks.loc = c(5),  width=c(1), 
+                 xlim=c(-5, 15), ylim=c(0, 0.42), 
+                 main="Peak: 5, width: 1")
+
+```
+
+```{r}
+#Bimodal
+draw.multi.modes(peaks.loc = c(5, 15),  width=c(1,1),
+                 xlim=c(-5, 25), ylim=c(0, 0.25), 
+                 main="Peak: 5 15, width: 1 1")
+draw.multi.modes(peaks.loc = c(5, 15),  width=c(1,2),
+                 xlim=c(-5, 25), ylim=c(0, 0.25), 
+                 main="Peak: 5 15, width: 1 2")
+draw.multi.modes(peaks.loc = c(5, 15),  width=c(1,3),
+                 xlim=c(-5, 25), ylim=c(0, 0.25), 
+                 main="Peak: 5 15, width: 1 3")
+draw.multi.modes(peaks.loc = c(5, 15),  width=c(2,2),
+                 xlim=c(-5, 25), ylim=c(0, 0.25), 
+                 main="Peak: 5 15, width: 2 2")
+draw.multi.modes(peaks.loc = c(5, 15),  width=c(3,3),
+                 xlim=c(-5, 25), ylim=c(0, 0.42), 
+                 main="Peak: 5 15, width: 3 3")
+
+```
+
+```{r}
+#3-modal
+draw.multi.modes(peaks.loc = c(5, 15, 25),  width=c(3,3,3),
+                 xlim=c(-5, 35), ylim=c(0, 0.15), 
+                 main="Peak: 5 15 25, width: 3 3 3")
+draw.multi.modes(peaks.loc = c(5, 15, 25),  width=c(1,2,3),
+                 xlim=c(-5, 35), ylim=c(0, 0.15), 
+                 main="Peak: 5 15 25, width: 1 2 3")
+draw.multi.modes(peaks.loc = c(5, 15, 25),  width=c(3,2,3),
+                 xlim=c(-5, 35), ylim=c(0, 0.15), 
+                 main="Peak: 5 15 25, width: 3 2 3")
+```
+
+## Symmetry
+### Detailed Explanation
+**Symmetry** means the left and right sides of the distribution mirror each other. In symmetric distributions (e.g., normal), mean ≈ median ≈ mode. For skewed distributions, the mean is pulled toward the long tail.
+
+### Example
+**Task:** Simulate 1000 standard normal values and check if the mean and median are close.
+
+**Solution:**
+```{r}
+set.seed(5)
+z <- rnorm(1000)
+mean(z); median(z)
+hist(z, prob=TRUE, main="Symmetric (Normal) Example")
+lines(density(z), lwd=2)
+```
+The mean and median are very close, and the histogram is symmetric.
+
+
+
+Examples of symmetric distributions: (a) bell shaped, (b) triangular, and (c) uniform
+
+### Bell shaped
+#### Detailed Explanation
+A **bell-shaped** distribution is typical of the normal distribution: high in the center, tapering symmetrically on both sides. The 68–95–99.7 rule states that about 68%, 95%, and 99.7% of the data fall within 1, 2, and 3 standard deviations from the mean.
+
+#### Example
+**Task:** Generate a sample from N(100, 15²) and verify the 68–95–99.7 rule.
+
+**Solution:**
+```{r}
+set.seed(10)
+x <- rnorm(5000, mean=100, sd=15)
+m <- mean(x); s <- sd(x)
+mean(abs(x - m) <= 1*s)
+mean(abs(x - m) <= 2*s)
+mean(abs(x - m) <= 3*s)
+```
+Results should be close to 0.68, 0.95, and 0.997.
+
+
+```{r}
+#bell shaped
+draw.bell.shape(peak.loc=10, width=2, main="Bell Shaped Distribution")
+
+```
+
+### Triangular
+#### Detailed Explanation
+A **triangular distribution** rises to a single peak and then falls, often used in project management to model uncertain durations. It can be generated by summing two uniform(0,1) variables.
+
+#### Example
+**Task:** Generate a triangular distribution by adding two U(0,1) samples.
+
+**Solution:**
+```{r}
+set.seed(12)
+tri <- runif(5000) + runif(5000)
+hist(tri, breaks=30, prob=TRUE, main="Triangular via U+U", xlab="Value")
+lines(density(tri), lwd=2)
+```
+The histogram approximates a triangle shape.
+
+
+```{r}
+#Triangular shaped
+draw.triangle.shape(peak.loc=10, slope=0.25, n=20,
+                    main="Triangle Shaped Distribution",
+                    ylim=c(0, 0.5), xlim=c(7, 13))
+
+draw.triangle.shape(peak.loc=10, slope=1, n=20,
+                    main="Triangle Shaped Distribution",
+                    ylim=c(0, 0.5), xlim=c(7, 13))
+
+draw.triangle.shape(peak.loc=10, slope=4, n=20,
+                    main="Triangle Shaped Distribution",
+                    ylim=c(0, 0.5), xlim=c(7, 13))
+
+```
+
+
+### Uniform
+#### Detailed Explanation
+A **uniform distribution** gives equal probability to all values in its range. The histogram is flat, and the mean is the midpoint of the range.
+
+#### Example
+**Task:** Generate U(0,1) data and check the mean.
+
+**Solution:**
+```{r}
+set.seed(16)
+u <- runif(5000)
+mean(u)
+hist(u, breaks=20, prob=TRUE, main="Uniform(0,1)")
+```
+The sample mean should be close to 0.5.
+
+
+```{r}
+#Uniform shaped
+draw.uniform.shape(range = c(0, 1), main="Uniform Distribution")
+
+```
+
+
+## Skewness
+
+Skewed distributions: (a) right skewed (b) left skewed
+
+### Right skewed
+```{r}
+
+draw.skewed.shape(peak.loc=10, width=1, skew = "right", 
+                  main="Right Skewed Distribution",
+                  xlim=c(0, 50), ylim=c(0, 0.22))
+
+draw.skewed.shape(peak.loc=10, width=2, skew = "right", 
+                  main="Right Skewed Distribution",
+                  xlim=c(0, 50), ylim=c(0, 0.22))
+
+
+```
+
+
+### Left skewed
+
+```{r}
+
+draw.skewed.shape(peak.loc=10, width=2, skew = "left", 
+                  main="Left Skewed Distribution",
+                  xlim=c(-20, 20), ylim=c(0, 0.17))
+
+draw.skewed.shape(peak.loc=10, width=3, skew = "left", 
+                  main="Left Skewed Distribution",
+                  xlim=c(-20, 20), ylim=c(0, 0.17))
+
+
+```
+
+
+### No skewed
+
+```{r}
+draw.skewed.shape(peak.loc=10, width=2, skew = "no", 
+                  main="Not Skewed (symmetric) Distribution",
+                  xlim=c(0, 20), ylim=c(0, 0.22))
+
+draw.skewed.shape(peak.loc=10, width=3, skew = "no", 
+                  main="Not Skew (symmetric) Distribution",
+                  xlim=c(0, 20), ylim=c(0, 0.22))
+```
+
+
+### Reverse-J Shaped
+Another type of skewed distribution is reverse-J shaped.
+
+```{r}
+draw.reverse.Jshape (median.loc=10)
+
+
+
+```
